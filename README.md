@@ -17,6 +17,8 @@ This project answers two questions:
 
 **You are on the `explanation` branch. Start here: [`explanation/README.md`](explanation/README.md).**
 
+**Member of the project? See [`TODO.md`](TODO.md) for what is left to do, step by step.**
+
 ## Quick start
 
 1. **Install MATLAB:** follow [`INSTALL.md`](INSTALL.md). It covers the free options and the products you need.
@@ -29,6 +31,7 @@ This project answers two questions:
 | Path | What it is |
 |---|---|
 | `TP1_Robotique/tp1_pose.m` | Part 1, the single MATLAB script (Q1.2 to Q1.14) |
+| `TODO.md` | Checklist of what each member still has to do |
 | `INSTALL.md` | How to install MATLAB and run everything |
 | `tools/build_models.m` | Builds both Simulink models, runs them and exports the measurements |
 | `simulink/BUILD_GUIDE.md` | How to build `robot_RRR.slx` and `robot_RRR_traj.slx` by hand |
