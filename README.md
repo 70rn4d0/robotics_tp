@@ -15,7 +15,7 @@ This project answers two questions:
 | `main` | The project: script, report, build guide, checks |
 | [`explanation`](https://github.com/70rn4d0/robotics_tp/tree/explanation) | The same project plus a detailed, beginner-friendly explanation of every part |
 
-**New to robotics? Start with the [`explanation`](https://github.com/70rn4d0/robotics_tp/blob/explanation/explanation/README.md) branch.**
+**You are on the `explanation` branch. Start here: [`explanation/README.md`](explanation/README.md).**
 
 ## Files
 
