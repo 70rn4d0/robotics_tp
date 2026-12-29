@@ -3,7 +3,7 @@
 The lab asks for both models to be built graphically, without a script.
 Save them in `TP1_Robotique/`. Menu labels can differ slightly between MATLAB versions.
 
-Check your installation first: type `ver` in MATLAB and look for **Simulink**, **Simscape** and **Simscape Multibody**.
+Nothing installed yet? See [`INSTALL.md`](../INSTALL.md). Check your installation first: type `ver` in MATLAB and look for **Simulink**, **Simscape** and **Simscape Multibody**.
 
 ## Model 1: `robot_RRR.slx`
 
@@ -31,8 +31,8 @@ flowchart LR
 
    Both `RT_ia` and `RT_ib` start from port **F of the joint**. Do not chain them one after the other.
 4. **Chain.** F of RT_1b → B of J2, and F of RT_2b → B of J3.
-5. **Tip.** Sphere Solid (radius 0.015 m) on port F of RT_3b.
-6. **Inputs.** Three Constant blocks (`30`, `45`, `-30`), each through a Simulink-PS Converter with unit **deg**, into q of J1, J2, J3.
+5. **Tip.** Spherical Solid (*Sphere Solid* in the lab sheet, radius 0.015 m) on port F of RT_3b.
+6. **Inputs.** Three Constant blocks (`30`, `45`, `-30`), each through a Simulink-PS Converter with unit **deg**, into q of J1, J2, J3. If the simulation complains about missing input derivatives, set *Filtering and derivatives* to **Zero derivatives (piecewise constant)**: the angles are constant here.
 7. **Measurement.** Transform Sensor: B to the World Frame line, F to port F of RT_3b. Tick Translation (X, Y, Z or Position) and Rotation matrix, measured in **World**. Then PS-Simulink Converter → Display (format long). If x, y and z are separate ports, use one converter each.
 8. **Solver.** Stop time `1`, Variable-step, `ode23t`, Max step size `0.01`. Run with Ctrl+T.
 

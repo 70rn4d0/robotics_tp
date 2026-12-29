@@ -4,6 +4,7 @@
 
 > Brouillon de travail. Les mentions **À COMPLÉTER** demandent une mesure Simscape ou une capture.
 > Les figures incluses sont calculées par `verification/verify.py` : ce ne sont pas des captures Simscape.
+> `tools/build_models.m` écrit les mesures Simscape dans `report/mesures_simscape.md`, à recopier ici.
 > Les résidus numériques viennent de GNU Octave 9.2. Ils peuvent différer légèrement sous MATLAB.
 
 ## Introduction
@@ -219,7 +220,7 @@ Valeurs lues sur le Transform Sensor : **À COMPLÉTER**.
 Ce bloc fixe les paramètres mécaniques globaux, surtout la **gravité**. Le Solver Configuration fournit les réglages du solveur pour le réseau physique.
 
 - Sans Solver Configuration : une erreur est attendue, car chaque réseau physique doit en contenir un.
-- Sans Mechanism Configuration : d'après la documentation du bloc, il est facultatif et la gravité devient nulle. Le modèle devrait donc tourner **sans erreur**, avec les mêmes positions.
+- Sans Mechanism Configuration : la documentation MathWorks indique que la gravité appliquée est alors nulle ; le bloc n'est pas obligatoire. Le modèle devrait donc tourner **sans erreur**, avec les mêmes positions.
 
 Messages réellement observés : **À COMPLÉTER**.
 
@@ -346,7 +347,10 @@ d) $d_2$ devient la **variable** et $\theta_2$ une **constante**. L'axe $z_1$ do
 
 ## Conclusion
 
-**À COMPLÉTER** : acquis et difficultés personnels.
+Ce TP relie la description d'une pose au mouvement d'un robot. La partie 1 montre que l'ordre des rotations compte et que toute représentation à trois angles possède des singularités. La partie 2 donne le MGD du robot RRR plan, obtenu par la méthode DH et confirmé par un raisonnement géométrique. La loi polynomiale assure un départ et un arrêt doux, mais la pointe s'écarte de 0,15 m de la droite et dépasse 0,20 m/s si le mouvement dure 4 s : il faut environ 7,2 s. Le modèle géométrique inverse serait l'étape suivante.
+
+Bilan de la validation Simscape : **À COMPLÉTER** après les mesures.
+Difficultés rencontrées : **À COMPLÉTER** (personnel).
 
 ## Annexes
 

@@ -17,11 +17,20 @@ This project answers two questions:
 
 **New to robotics? Start with the [`explanation`](https://github.com/70rn4d0/robotics_tp/blob/explanation/explanation/README.md) branch.**
 
+## Quick start
+
+1. **Install MATLAB:** follow [`INSTALL.md`](INSTALL.md). It covers the free options and the products you need.
+2. **Run Part 1:** open `TP1_Robotique/` in MATLAB and type `tp1_pose`.
+3. **Build the robot:** follow [`simulink/BUILD_GUIDE.md`](simulink/BUILD_GUIDE.md).
+4. **Compare:** open `tools/` and type `build_models` to generate reference models and measurements.
+
 ## Files
 
 | Path | What it is |
 |---|---|
 | `TP1_Robotique/tp1_pose.m` | Part 1, the single MATLAB script (Q1.2 to Q1.14) |
+| `INSTALL.md` | How to install MATLAB and run everything |
+| `tools/build_models.m` | Builds both Simulink models, runs them and exports the measurements |
 | `simulink/BUILD_GUIDE.md` | How to build `robot_RRR.slx` and `robot_RRR_traj.slx` by hand |
 | `report/compte_rendu.md` | Report draft in French, Q1.1 to Q2.21 |
 | `report/captures/` | Put your Simulink screenshots here |
@@ -32,10 +41,13 @@ This project answers two questions:
 
 - [x] Part 1 script, run without error in GNU Octave 9.2
 - [x] Part 2 analytical results, checked against the control values of the lab sheet
-- [ ] `robot_RRR.slx` and `robot_RRR_traj.slx`, to be built in Simulink with the guide
+- [x] Installation guide and model-building script (the script has **not been run in MATLAB yet**)
+- [ ] `robot_RRR.slx` and `robot_RRR_traj.slx`, to be created on a computer with Simscape Multibody
 - [ ] Simscape measurements and screenshots, marked `À COMPLÉTER` in the report
 
 ## Run it
+
+No MATLAB yet? See [`INSTALL.md`](INSTALL.md).
 
 **Part 1.** Open MATLAB in `TP1_Robotique/` and run:
 
