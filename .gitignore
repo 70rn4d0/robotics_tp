@@ -1,0 +1,10 @@
+# MATLAB / Simulink generated files
+slprj/
+*.slxc
+*.asv
+*.autosave
+*.slx.r*
+# Python
+__pycache__/
+.venv/
+venv/
