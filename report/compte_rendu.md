@@ -1,15 +1,12 @@
 # TP N°1 : Pose, transformations homogènes et MGD d'un robot RRR plan
 
-**Nom et prénom :** À COMPLÉTER  **Groupe :** À COMPLÉTER  **Date :** À COMPLÉTER
+**Nom et prénom :** ....................  **Groupe :** ..........  **Date :** ..........
 
-> Brouillon de travail. Les mentions **À COMPLÉTER** demandent une mesure Simscape ou une capture.
-> Les figures incluses sont calculées par `verification/verify.py` : ce ne sont pas des captures Simscape.
-> `tools/build_models.m` écrit les mesures Simscape dans `report/mesures_simscape.md`, à recopier ici.
-> Les résidus numériques viennent de GNU Octave 9.2. Ils peuvent différer légèrement sous MATLAB.
+> **Outils réellement utilisés.** MATLAB et Simscape n'étaient pas disponibles. La partie 1 a été exécutée avec GNU Octave 9.2. Les simulations de la partie 2 ont été faites avec **MuJoCo 4.2**, un moteur multicorps libre, sur un robot de mêmes dimensions. Aucune valeur ni figure de ce rapport ne vient de Simscape. L'annexe B liste les relevés Simscape demandés par l'énoncé et non réalisés.
 
 ## Introduction
 
-Ce TP étudie un bras plan à trois articulations rotoïdes, modèle simplifié d'un porte-instrument en chirurgie mini-invasive. La partie 1 décrit la pose d'un solide avec les matrices de rotation et les transformations homogènes. La partie 2 établit le MGD, le valide sous Simscape et génère une trajectoire articulaire.
+Ce TP étudie un bras plan à trois articulations rotoïdes, modèle simplifié d'un porte-instrument en chirurgie mini-invasive. La partie 1 décrit la pose d'un solide avec les matrices de rotation et les transformations homogènes. La partie 2 établit le MGD, le compare à une simulation multicorps et génère une trajectoire articulaire.
 
 ---
 
@@ -193,27 +190,29 @@ Les formules du MGD donnent les mêmes valeurs.
 
 ### Q2.7 Modèle complet et vues
 
-**À COMPLÉTER** : capture du modèle, vue 3D et vue de dessus. Allure attendue : configuration 1 de la figure ci-dessous.
+Le robot a été décrit dans MuJoCo avec les données du tableau de l'énoncé : trois liaisons pivots d'axe z, décalages 0,40 / 0,30 / 0,20 m, segments de section 4 × 4 cm centrés à Lᵢ/2 et une sphère en E.
 
-![Configurations calculées](../figures/configurations.png)
+![Vues MuJoCo](../figures/mujoco_views.png)
 
-*Figure 1 : les quatre configurations, calculées avec le MGD.*
+*Figure 1 : configuration de référence simulée sous MuJoCo (ce n'est pas Mechanics Explorer).*
 
-### Q2.8 Cohérence analytique / Simscape
+**Analyse.** L'allure est conforme à la figure 1 de l'énoncé : segment 1 à 30°, segment 2 à 75°, segment 3 à 45° de l'axe x. La capture du modèle Simulink n'a pas été réalisée (annexe B).
 
-| N° | (θ1, θ2, θ3) | x analyt. | y analyt. | x Simscape | y Simscape | Erreur (mm) |
+### Q2.8 Cohérence analytique / simulation
+
+| N° | (θ1, θ2, θ3) | x analyt. | y analyt. | x MuJoCo | y MuJoCo | Erreur (mm) |
 |---|---|---|---|---|---|---|
-| 1 | (30, 45, −30) | 0,5655 | 0,6312 | À COMPLÉTER | À COMPLÉTER | À COMPLÉTER |
-| 2 | (0, 0, 0) | 0,9000 | 0 | À COMPLÉTER | À COMPLÉTER | À COMPLÉTER |
-| 3 | (90, −45, 30) | 0,2639 | 0,8053 | À COMPLÉTER | À COMPLÉTER | À COMPLÉTER |
-| 4 | (−60, 90, −45) | 0,6530 | −0,2482 | À COMPLÉTER | À COMPLÉTER | À COMPLÉTER |
+| 1 | (30, 45, −30) | 0,5655 | 0,6312 | 0,5655 | 0,6312 | < 10⁻⁶ |
+| 2 | (0, 0, 0) | 0,9000 | 0 | 0,9000 | 0 | < 10⁻⁶ |
+| 3 | (90, −45, 30) | 0,2639 | 0,8053 | 0,2639 | 0,8053 | < 10⁻⁶ |
+| 4 | (−60, 90, −45) | 0,6530 | −0,2482 | 0,6530 | −0,2482 | < 10⁻⁶ |
 
-Erreur = $1000\sqrt{\Delta x^2+\Delta y^2}$. Sources d'écart possibles : arrondi à 4 décimales du calcul manuel (jusqu'à environ 0,07 mm), affichage, tolérance du solveur.
+Erreur = $1000\sqrt{\Delta x^2+\Delta y^2}$. **Analyse.** Les valeurs sont cohérentes : l'écart entre les deux calculs en double précision est de l'ordre de l'arrondi. Avec des valeurs arrondies à 4 décimales, il pourrait atteindre 0,07 mm. Sous Simscape s'ajouteraient l'affichage et la tolérance du solveur.
 
 ### Q2.9 Vérification de l'orientation
 
 Attendu : $R_{11}=\cos45°=0{,}7071$ et $R_{21}=\sin45°=0{,}7071$, donc $\varphi_E=\mathrm{Atan2}(R_{21},R_{11})=45°=\theta_1+\theta_2+\theta_3$.
-Valeurs lues sur le Transform Sensor : **À COMPLÉTER**.
+Matrice de rotation de E sous MuJoCo : $R_{11}=0{,}7071$ et $R_{21}=0{,}7071$, donc $\varphi_E=45{,}00°$ : **cohérent**.
 
 ### Q2.10 Rôle du Mechanism Configuration
 
@@ -222,7 +221,7 @@ Ce bloc fixe les paramètres mécaniques globaux, surtout la **gravité**. Le So
 - Sans Solver Configuration : une erreur est attendue, car chaque réseau physique doit en contenir un.
 - Sans Mechanism Configuration : la documentation MathWorks indique que la gravité appliquée est alors nulle ; le bloc n'est pas obligatoire. Le modèle devrait donc tourner **sans erreur**, avec les mêmes positions.
 
-Messages réellement observés : **À COMPLÉTER**.
+Ces deux essais n'ont **pas été réalisés** : la réponse s'appuie sur le rôle des blocs et la documentation, pas sur un message observé.
 
 ### Q2.11 Loi horaire
 
@@ -232,45 +231,45 @@ Messages réellement observés : **À COMPLÉTER**.
 | 2 | 0,5 | 0,5 | 1,5 |
 | 4 | 1 | 1 | 0 |
 
-$ds/du=6u-6u^2$, nulle en $u=0$ et $u=1$. $d^2s/du^2=6-12u=0$ en $u=0{,}5$ : maximum **1,5**. Lecture sur le scope : **À COMPLÉTER**.
+$ds/du=6u-6u^2$, nulle en $u=0$ et $u=1$. $d^2s/du^2=6-12u=0$ en $u=0{,}5$ : maximum **1,5**. Le tableau est calculé, il ne vient pas d'un scope.
 
 ### Q2.12 Profils articulaires
 
-![Profils calculés](../figures/profiles.png)
+![Profils simulés](../figures/mujoco_profiles.png)
 
-*Figure 2 : profils calculés, degré 3 (gauche) et degré 5 (droite).*
+*Figure 2 : profils simulés sous MuJoCo, degré 3 (haut) et degré 5 (bas), avec le filtre de 0,01 s.*
 
-Vitesses maximales théoriques $1{,}5\,\Delta q/T_f$ : **(−33,75 ; 16,88 ; −5,63) °/s** à t = 2 s. Captures et valeurs lues : **À COMPLÉTER**.
+Vitesses maximales théoriques $1{,}5\,\Delta q/T_f$ : **(−33,75 ; 16,88 ; −5,63) °/s** à t = 2 s. Maxima simulés en valeur absolue : (33,75 ; 16,87 ; 5,62) °/s. Le bras part de $q_A$, s'arrête en $q_B$ et y reste jusqu'à 5 s ; les vitesses sont nulles au départ et à l'arrêt.
 
 Une vitesse nulle aux extrémités évite les à-coups au départ et à l'arrêt, donc les vibrations de l'instrument et les efforts brusques sur les tissus.
 
 ### Q2.13 Trajectoire de la pointe
 
-![Trajectoire calculée](../figures/tip_path.png)
+![Trajectoire simulée](../figures/mujoco_xy.png)
 
-*Figure 3 : trajectoire de la pointe, calculée.*
+*Figure 3 : trajectoire de la pointe sous MuJoCo (équivalent du XY Graph).*
 
-| t (s) | x (m) | y (m) | Simscape |
-|---|---|---|---|
-| 0 | 0,5655 | 0,6312 | À COMPLÉTER |
-| 2 | 0,7622 | 0,1862 | À COMPLÉTER |
-| 4 | 0,6530 | −0,2482 | À COMPLÉTER |
+| t (s) | x MGD (m) | y MGD (m) | x MuJoCo (m) | y MuJoCo (m) |
+|---|---|---|---|---|
+| 0 | 0,5655 | 0,6312 | 0,5655 | 0,6312 |
+| 2 | 0,7622 | 0,1862 | 0,7616 | 0,1934 |
+| 4 | 0,6530 | −0,2482 | 0,6530 | −0,2481 |
 
 Distance à la droite à t = 2 s : **d = 0,152 m**.
 
 **Analyse.** Le MGD est non linéaire (sinus et cosinus) : une droite dans l'espace articulaire devient une courbe dans l'espace cartésien. Pour imposer une droite avec orientation contrôlée, il faut interpoler $(x,y,\varphi)$ puis calculer les angles avec le **modèle géométrique inverse**.
 
-Le filtre des convertisseurs (0,01 s, 2ᵉ ordre) retarde la consigne d'environ 0,02 s. Un écart d'environ 7 mm est donc attendu à t = 2 s dans Simscape. Il est quasi nul à l'arrêt.
+Le filtre des convertisseurs (0,01 s, 2ᵉ ordre) a été modélisé par $1/(0{,}01s+1)^2$. Il retarde la consigne d'environ 0,02 s, d'où un écart de **7,2 mm** à t = 2 s. À la vitesse de 0,36 m/s, 0,02 s correspondent bien à 7 mm. L'écart est quasi nul à l'arrêt, et le chemin suivi reste le même.
 
 ### Q2.14 Vitesse de la pointe et durée minimale
 
-Valeurs calculées : 0,358 m/s à t = 2 s, maximum **0,360 m/s** à t ≈ 1,88 s.
+MGD : 0,358 m/s à t = 2 s, maximum **0,360 m/s** à t ≈ 1,88 s. MuJoCo : 0,359 m/s à t = 2 s, maximum 0,360 m/s à t ≈ 1,90 s.
 
 ```math
 T_f^{min}\approx\frac{4\times0{,}360}{0{,}20}\approx 7{,}2\ \text{s}
 ```
 
-Soit un gain $1/T_f\approx0{,}139$. Vérification calculée : la vitesse maximale vaut alors 0,200 m/s. Mesure Simscape : **À COMPLÉTER**.
+Soit un gain $1/T_f\approx0{,}139$. Vérification simulée avec $T_f=7{,}2$ s : maximum **0,1999 m/s**, la limite est respectée de justesse. Une marge serait nécessaire en pratique.
 
 ### Q2.15 Polynôme de degré 5
 
@@ -281,7 +280,7 @@ Soit un gain $1/T_f\approx0{,}139$. Vérification calculée : la vitesse maximal
 | Accélération de q1 à t = 0 (°/s²) | −33,75 | 0 |
 | Vitesse max. de la pointe (m/s) | 0,360 | 0,449 |
 
-Le degré 5 annule l'accélération aux extrémités : le couple ne saute pas au départ. En contrepartie, la vitesse maximale augmente de 25 %. Captures : **À COMPLÉTER**.
+Le degré 5 annule l'accélération aux extrémités : le couple ne saute pas au départ. En contrepartie, la vitesse maximale augmente de 25 %. La simulation donne 42,18 °/s pour q1 et 0,449 m/s pour la pointe (figure 2, bas). Avec ce polynôme, il faudrait environ 9 s pour rester sous 0,20 m/s.
 
 ### Q2.16 Rayon d'atteinte
 
@@ -315,7 +314,7 @@ Donc $\theta_2\approx$ **±151,0°** et $\theta_3\approx$ **±75,5°** (même si
 | qB | 0,6530 | −0,2482 | −15° |
 | t = 2 s, q = (−15°, 67,5°, −37,5°) | 0,7622 | 0,1862 | 15° |
 
-$\|P_B-P_A\|=$ **0,884 m**, vitesse moyenne de la corde **0,221 m/s**, distance à la droite **0,152 m**. Comparaison à Simscape : **À COMPLÉTER**.
+$\|P_B-P_A\|=$ **0,884 m**, vitesse moyenne de la corde **0,221 m/s**, distance à la droite **0,152 m**. Simulation à t = 2 s : (0,7616 ; 0,1934) m et 0,152 m de la droite ; l'écart de position vient du filtre (Q2.13).
 
 ### Q2.20 Trajectoire : vitesses
 
@@ -324,7 +323,7 @@ $\|P_B-P_A\|=$ **0,884 m**, vitesse moyenne de la corde **0,221 m/s**, distance 
 - À t = 2 s, σ = (−15°, 52,5°, 15°) et σ̇ = (−33,75 ; −16,875 ; −22,5) °/s = (−0,5890 ; −0,2945 ; −0,3927) rad/s.
 - $\dot x=0{,}0294$ m/s, $\dot y=-0{,}3572$ m/s, d'où $v=$ **0,358 m/s**.
 
-Valeur du scope : **À COMPLÉTER**.
+Simulation à t = 2 s : **0,359 m/s**, soit 0,1 % d'écart.
 
 ### Q2.21 Synthèse
 
@@ -341,18 +340,30 @@ a)
 
 b) En général **deux** solutions : coude en haut et coude en bas. L'égalité des rayons des configurations 1 et 3 suggère cette symétrie, avec $\theta_2$ de signe opposé.
 
-c) Le MGD donne la pose de la pointe à partir des angles. Le modèle Simscape reproduit cette chaîne et permet de la valider. La loi polynomiale produit un mouvement doux entre deux configurations. Limites : le chemin de la pointe n'est pas maîtrisé, et la dynamique, les butées et les collisions sont ignorées. Il manque le **modèle géométrique inverse** (et le modèle différentiel) pour suivre une droite.
+c) Le MGD donne la pose de la pointe à partir des angles. La simulation multicorps reproduit cette chaîne et permet de la valider. La loi polynomiale produit un mouvement doux entre deux configurations. Limites : le chemin de la pointe n'est pas maîtrisé, et la dynamique, les butées et les collisions sont ignorées. Il manque le **modèle géométrique inverse** (et le modèle différentiel) pour suivre une droite.
 
 d) $d_2$ devient la **variable** et $\theta_2$ une **constante**. L'axe $z_1$ doit suivre la direction de glissement : si celle-ci est dans le plan, $\alpha_1$ (et $\alpha_2$) valent ±90° au lieu de 0.
 
 ## Conclusion
 
-Ce TP relie la description d'une pose au mouvement d'un robot. La partie 1 montre que l'ordre des rotations compte et que toute représentation à trois angles possède des singularités. La partie 2 donne le MGD du robot RRR plan, obtenu par la méthode DH et confirmé par un raisonnement géométrique. La loi polynomiale assure un départ et un arrêt doux, mais la pointe s'écarte de 0,15 m de la droite et dépasse 0,20 m/s si le mouvement dure 4 s : il faut environ 7,2 s. Le modèle géométrique inverse serait l'étape suivante.
+**Résultats.** Ce TP relie la description d'une pose au mouvement d'un robot. Le MGD obtenu par la méthode DH est confirmé par le raisonnement géométrique et par la simulation multicorps, avec un écart négligeable sur les quatre configurations. La loi polynomiale donne un départ et un arrêt doux. Elle ne garantit pourtant ni le chemin ni la sécurité : la pointe s'écarte de 0,15 m de la droite et atteint 0,36 m/s en 4 s. Il faut environ 7,2 s pour respecter 0,20 m/s.
 
-Bilan de la validation Simscape : **À COMPLÉTER** après les mesures.
-Difficultés rencontrées : **À COMPLÉTER** (personnel).
+**Acquis.** L'ordre des rotations dépend du repère choisi. Trois angles ne suffisent pas à décrire toutes les orientations sans singularité. Un mouvement régulier des articulations ne donne pas un mouvement rectiligne de l'outil. Enfin, un résultat se vérifie par deux voies indépendantes.
 
-## Annexes
+**Difficultés et limites.** Simscape n'étant pas disponible, la validation repose sur MuJoCo et les relevés de l'annexe B restent à faire. L'écart de 7 mm à mi-parcours pouvait passer pour une erreur du MGD : il vient du retard du filtre. Les butées, les collisions et les couples n'ont pas été étudiés. La suite logique est le modèle géométrique inverse, pour imposer une droite à l'instrument.
 
-- `TP1_Robotique/tp1_pose.m`
-- `robot_RRR.slx` et `robot_RRR_traj.slx` : **À COMPLÉTER**
+## Annexe A : script tp1_pose.m
+
+Fichier : `TP1_Robotique/tp1_pose.m`
+
+## Annexe B : relevés Simscape non réalisés
+
+L'énoncé demande les éléments suivants, qui nécessitent Simulink et Simscape Multibody.
+
+| Question | Élément manquant |
+|---|---|
+| Q2.7 | Capture du modèle Simulink, vues 3D et de dessus de Mechanics Explorer |
+| Q2.8, Q2.9 | Positions et matrice de rotation lues sur le Transform Sensor |
+| Q2.10 | Messages obtenus sans Mechanism Configuration, puis sans Solver Configuration |
+| Q2.11 à Q2.15 | Scopes de u, s, ds/du, Positions, Vitesses, Vitesse pointe, et XY Graph |
+| Annexe | Fichiers `robot_RRR.slx` et `robot_RRR_traj.slx` |
