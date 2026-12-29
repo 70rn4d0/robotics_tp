@@ -8,3 +8,6 @@ slprj/
 __pycache__/
 .venv/
 venv/
+# PDF builder
+node_modules/
+report/compte_rendu_personnel.pdf

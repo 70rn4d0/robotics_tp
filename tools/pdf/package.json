@@ -1,0 +1,12 @@
+{
+  "name": "tp1-report-pdf",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build_pdf.mjs"
+  },
+  "dependencies": {
+    "katex": "^0.19.4",
+    "marked": "*"
+  }
+}
